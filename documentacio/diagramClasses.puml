@@ -1,0 +1,113 @@
+@startuml barAssistant
+class Product{
+
+}
+class CategoryType{
+    - id: number
+    - name: string
+    - description: string
+    - image: string
+}
+
+class Category{
+
+}
+class Enterprise{
+    - id: number
+    - name: string
+    - address: string
+    - phone: string
+    - nif: string
+
+}
+class ProductType{
+
+
+}
+class Ingredient{
+
+}
+class SectionType{
+    - id: number
+    - name: string
+    - description: string
+}
+class DeviceType{
+
+}
+class Device{
+
+}
+class User {
+  id: number
+  name: string
+  email: string
+  passwd: string
+
+}
+class Section {
+  id: number
+  name: string
+
+}
+Note top of Section
+    for example: Bar, Kitchen, Terrace, Waiter
+end note
+class Ordre{
+    - id: number
+    - date: Date
+    - totalPrice: number
+    - status: string
+}
+class Table{
+    - id: number
+    - name: string
+    - capacity: number
+    - status: string
+}
+class OrdreLine{
+    - id: number
+    - quantity: number
+    - unityPrice: number
+}
+class IngredientType{
+    - id: number
+    - name: string
+    - description: string
+    - image: string
+    - quantity:number
+    - customizable: boolean
+}
+Class ProductType{
+    - id: number
+    - name: string
+    - description: string
+    - sellPrice: number
+    - image: string
+    - quantity:number
+}
+
+OrdreLine "1"--"*" Section
+Section "1"--"*" Device
+SectionType "1"--"*" DeviceType
+ProductType "*" -- "1" SectionType
+Product "*" -- "1" Enterprise
+Product "*" -- "1" Section
+Ordre "*" -- "1" Table
+Ordre "*" -- "1" Enterprise
+OrdreLine "*" -- "1" Ordre
+OrdreLine "*" -- "1" Product
+Enterprise "1" -- "*" Section
+Enterprise "1" -- "*" User
+
+CategoryType "1"--"*" CategoryType
+ProductType "*"--"*" IngredientType
+Product "*" -- "*"  Ingredient
+Product "*" -- "*" Category : pertany
+ProductType "*" -- "*" CategoryType : pertany
+
+Category "*" -- "1" Enterprise
+Ingredient "*" -- "1" Enterprise
+
+
+@enduml

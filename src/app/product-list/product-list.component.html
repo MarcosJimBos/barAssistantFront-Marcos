@@ -1,0 +1,83 @@
+<app-select [items]="tableProducts" optionLabel="description" placeholder="Select an Item"
+  (itemSelected)="onItemSelected($event)">
+</app-select>
+
+<h2 class="font-italic">Product List</h2>
+<div class="flex flex-column  items-center w-full   bg-red-200">
+  <p-button (click)="addProduct()">Add Product</p-button>
+  <table class="mx-auto">
+    <thead>
+      <tr>
+        <td>Id</td>
+        <td>Name</td>
+        <td>Description</td>
+        <td>Price</td>
+      </tr>
+    </thead>
+    <tbody>
+      @for(productEdit of tableProducts; track productEdit.id; let i = $index) {
+      <tr>
+        <td [contentEditable]='i===clickedRow'>{{productEdit.id}}</td>
+        <td class="" [contentEditable]="i===clickedRow">
+          {{productEdit.name}}</td>
+        <td [contentEditable]="i===clickedRow">{{productEdit.description}}</td>
+        <td [contentEditable]="i===clickedRow">{{productEdit.price}}</td>
+        <td><p-button (click)="deleteProduct(i)">Delete</p-button></td>
+        <td><p-button (click)="editProduct(i)">{{ clickedRow===i? 'Save': 'Edit'}}</p-button></td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<table class="mx-auto">
+  <thead>
+    <tr>
+      <td>Id</td>
+      <td>Name</td>
+      <td>Description</td>
+      <td>Price</td>
+    </tr>
+  </thead>
+  <tbody>
+    @for(product of tableProducts; track product.id; let i = $index) {
+    <tr>
+      <td><input type="text" [(ngModel)]="product.id" [disabled]='i!=clickedRow'> </td>
+      <td><input type="text" [(ngModel)]="product.name" [disabled]='i!=clickedRow'></td>
+      <td><input type="text" [(ngModel)]="product.description" [disabled]='i!=clickedRow'></td>
+      <td><input type="text" [(ngModel)]="product.price" [disabled]='i!=clickedRow'></td>
+      <td><button (click)="deleteProduct(product.id)">Delete</button></td>
+      <td><button (click)="editProduct(i)">{{ clickedRow===i? 'Save': 'Edit'}}</button></td>
+    </tr>
+    }
+  </tbody>
+</table>
+<div class="card">
+  <div class="card flex justify-center">
+
+  </div>
+  <p-table [value]="tableProducts" stripedrows [responsiveLayout]="'stack'">
+    <ng-template #caption>
+      <div class="flex justify-content-between w-full ">
+        <span class="text-xl font-bold">Products</span>
+        <p-button icon="pi pi-refresh" rounded raised></p-button>
+      </div>
+    </ng-template>
+    <ng-template #header>
+      <tr>
+        <th scope="col">Code</th>
+        <th scope="col">Name</th>
+        <th scope="col">Category</th>
+        <th scope="col">Quantity</th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-product>
+      <tr>
+        <td>{{ product.id }}</td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.description }}</td>
+        <td>{{ product.price }}</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

@@ -1,0 +1,69 @@
+<div class="card">
+  <p-table [value]="ingredientes" [paginator]="true" [rows]="5">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Imagen</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Cantidad</th>
+        <th>Personalizable</th>
+        <th>Acciones</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-ingrediente>
+      <tr>
+        <td>
+          <img [src]="ingrediente.image" alt="{{ingrediente.name}}" width="60" height="60" />
+        </td>
+        <td>{{ ingrediente.name }}</td>
+        <td>{{ ingrediente.description }}</td>
+        <td>{{ ingrediente.quantity }}</td>
+        <td>
+          <p-checkbox [binary]="true" [(ngModel)]="ingrediente.customizable" disabled="true"></p-checkbox>
+        </td>
+        <td>
+          <button pButton icon="pi pi-pencil" class="p-button-rounded p-button-info p-mr-2"
+            (click)="showEditDialog(ingrediente)"></button>
+          <button pButton icon="pi pi-trash" class="p-button-rounded p-button-danger"
+            (click)="deleteIngrediente(ingrediente)"></button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+  <button pButton label="Añadir ingrediente" icon="pi pi-plus" class="p-mt-3" (click)="showAddDialog()"></button>
+</div>
+
+
+<p-dialog header="{{ isEditing ? 'Editar Ingrediente' : 'Añadir Ingrediente' }}" [(visible)]="ingredienteDialogVisible"
+  [modal]="true" [style]="{ width: '400px' }">
+  <div class="p-fluid">
+    <div class="field">
+      <label for="name">Nombre</label>
+      <input id="name" type="text" pInputText [(ngModel)]="ingredienteForm.name" />
+    </div>
+
+    <div class="field">
+      <label for="description">Descripción</label>
+      <textarea id="description" rows="3" pInputTextarea [(ngModel)]="ingredienteForm.description"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="quantity">Cantidad</label>
+      <input id="quantity" type="number" pInputText [(ngModel)]="ingredienteForm.quantity" />
+    </div>
+
+    <div class="field">
+      <p-checkbox name="customizable" value="true" [(ngModel)]="ingredienteForm.customizable" binary="true"
+        label="¿Es personalizable?"></p-checkbox>
+    </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <button pButton label="Cancelar" icon="pi pi-times" class="p-button-text"
+      (click)="ingredienteDialogVisible = false"></button>
+    <button pButton label="Guardar" icon="pi pi-check" (click)="saveIngrediente()"></button>
+  </ng-template>
+</p-dialog>
+

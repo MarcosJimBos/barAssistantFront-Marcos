@@ -1,0 +1,66 @@
+<app-message [hidden]="false" [message]="message"></app-message>
+
+<div class="flex flex-row gap-4">
+  <!-- Árbol de origen -->
+  <div>
+    <p-treetable 
+      [value]="inputData()" 
+      [scrollable]="true" 
+      [tableStyle]="{'max-width':'20rem'}"
+      (onNodeSelect)="manejarSeleccioNode($event)" 
+      selectionMode="single">
+
+      <ng-template pTemplate="header">
+        <tr><th>Nombre</th></tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+        <tr [ttRow]="rowNode" [ttSelectableRow]="rowNode">
+          <td>
+            <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+            {{ rowData.name }}
+          </td>
+        </tr>
+      </ng-template>
+    </p-treetable>
+  </div>
+
+  <!-- Botón de acción -->
+  <div class="flex flex-column gap-4 justify-content-center align-items-center">
+  <p-button
+    label="Mover seleccionado"
+    icon="pi pi-angle-right"
+    (click)="moveToRigth($event)">
+  </p-button>
+
+  <p-button
+    label="Mover todo"
+    icon="pi pi-angle-double-right"
+    (click)="moveAllToRight()"
+    severity="success">
+  </p-button>
+</div>
+
+  <!-- Árbol de destino -->
+  <div>
+    <p-treetable 
+      [value]="values2()" 
+      [scrollable]="true" 
+      [tableStyle]="{'max-width':'20rem'}"
+      selectionMode="single">
+
+      <ng-template pTemplate="header">
+        <tr><th>Seleccionados</th></tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+        <tr [ttRow]="rowNode">
+          <td>
+            <p-treetable-toggler [rowNode]="rowNode"></p-treetable-toggler>
+            {{ rowData.name }}
+          </td>
+        </tr>
+      </ng-template>
+    </p-treetable>
+  </div>
+</div>

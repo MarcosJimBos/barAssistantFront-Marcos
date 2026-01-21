@@ -1,0 +1,30 @@
+<div class="card flex flex-col md:flex-row gap-4">
+  <p-tree [value]="value1()" class="flex-1 border border-surface rounded-lg" [draggableNodes]="true"
+    [droppableNodes]="true" draggableScope="first" droppableScope="second" (onNodeDrop)="onNodeDropHandler($event)">
+    <ng-template #empty> No Items Left </ng-template>
+  </p-tree>
+  <p-tree [value]="value2()" class="flex-1 border border-surface rounded-lg" [draggableNodes]="true"
+    [droppableNodes]="true" draggableScope="second" droppableScope="first" (onNodeDrop)="onNodeDropHandler($event)">
+    <ng-template #empty> Afegeix els productes </ng-template>
+  </p-tree>
+</div>
+<div class="card">
+  <p-picklist [source]="categoriesType" [target]="targetCategories" [dragdrop]="true" [responsive]="true"
+    sourceFilterPlaceholder="Search by name" targetFilterPlaceholder="Search by name" breakpoint="1400px"
+    scrollHeight="20rem">
+    <ng-template let-option let-selected="selected" #item>
+      <div class="flex flex-wrap p-1 items-center gap-4 w-full">
+        <img class="w-1 h-1 shrink-0 rounded" [src]="option.image" [alt]="option.name" />
+        <div class="flex-1 flex flex-col">
+          <span class="font-medium text-sm">{{ option.name }}</span>
+          <span [ngClass]="{
+                            'text-surface-500': !selected,
+                            'dark:text-surface-400': !selected,
+                            'text-inherit': selected,
+                        }">{{ option.description }}</span>
+        </div>
+        <span class="font-bold sm:ml-8">{{ '$' + option?.sellPrice }}</span>
+      </div>
+    </ng-template>
+  </p-picklist>
+</div>

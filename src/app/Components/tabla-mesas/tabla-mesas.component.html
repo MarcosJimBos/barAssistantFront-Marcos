@@ -1,0 +1,23 @@
+<table border="1" style="width:100%; border-collapse: collapse; text-align: center;">
+  <thead>
+    <tr>
+      <th>Mesa</th>
+      <th>Estado</th>
+      <th>Orden</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let mesa of mesas">
+      <td>{{ mesa.numero }}</td>
+      <td>{{ mesa.estado }}</td>
+      <td>
+        <span *ngIf="mesa.orden; else noOrden">
+          {{ mesa.orden.descripcion }} ({{ mesa.orden.empresa }}) - {{ mesa.orden.total | currency:'EUR' }}
+        </span>
+        <ng-template #noOrden>
+          <button (click)="asignarOrden(mesa)">Asignar orden</button>
+        </ng-template>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,32 @@
+@startuml CasdeUsAdmin
+left to right direction
+skinparam packageStyle rectangle
+
+actor Administrador
+actor Waiter
+
+package "Sistema de Gestión de Productos" {
+  
+  usecase "Login" as UC1
+  usecase "Modificar perfil Enterprise" as UC2
+  usecase "Set up Products" as UC3
+  usecase "Set up Section" as UC4
+  usecase "Manage User" as UC5
+  usecase "Manage Table" as UC6
+
+  usecase "Seleccionar Category type" as UC7
+  usecase "Seleccionar Product type" as UC8
+}
+
+Administrador --> UC1
+Administrador --> UC2
+Administrador --> UC3
+Administrador --> UC4
+Administrador --> UC5
+Administrador --> UC6
+
+Waiter --> UC1
+
+UC3 --> UC7 : <<include>>
+UC3 --> UC8 : <<include>>
+@enduml

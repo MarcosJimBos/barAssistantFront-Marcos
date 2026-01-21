@@ -1,0 +1,68 @@
+<div class="card">
+  <div class="flex gap-2 mb-3">
+    <button pButton label="Añadir producto" icon="pi pi-plus" (click)="showAddDialog()" class="p-button-success"></button>
+  </div>
+
+  <p-table [value]="productos" [scrollable]="true" scrollHeight="400px">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Precio</th>
+        <th>Categorías</th>
+        <th>Sección</th>
+        <th>Ingredientes</th>
+        <th>Acciones</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-producto>
+      <tr>
+        <td>{{ producto.name }}</td>
+        <td>{{ producto.description }}</td>
+        <td>{{ producto.sellPrice | currency:'EUR' }}</td>
+        <td>
+          <ul>
+            <li *ngFor="let cat of producto.CategoryType">{{ cat.name }}</li>
+          </ul>
+        </td>
+        <td>{{ producto.sectionType.name }}</td>
+        <td>
+          <ul *ngIf="producto.ingredientType?.length; else noIng">
+            <li *ngFor="let ing of producto.ingredientType">{{ ing.name }}</li>
+          </ul>
+          <ng-template #noIng><em>—</em></ng-template>
+        </td>
+        <td>
+          <button pButton icon="pi pi-pencil" class="p-button-text" (click)="showEditDialog(producto)"></button>
+          <button pButton icon="pi pi-trash" class="p-button-text p-button-danger" (click)="deleteProducto(producto)"></button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<p-dialog header="{{ isEditing ? 'Modificar producto' : 'Añadir producto' }}"
+  [(visible)]="productoDialogVisible" [modal]="true" [closable]="false">
+  <div class="p-fluid">
+    <div class="field">
+      <label for="name">Nombre</label>
+      <input id="name" type="text" pInputText [(ngModel)]="productoForm.name" />
+    </div>
+    <div class="field">
+      <label for="description">Descripción</label>
+      <textarea id="description" pInputTextarea [(ngModel)]="productoForm.description"></textarea>
+    </div>
+    <div class="field">
+      <label for="price">Precio</label>
+      <input id="price" type="number" pInputText [(ngModel)]="productoForm.sellPrice" />
+    </div>
+    <div class="field">
+      <label for="quantity">Cantidad</label>
+      <input id="quantity" type="number" pInputText [(ngModel)]="productoForm.quantity" />
+    </div>
+  </div>
+  <ng-template pTemplate="footer">
+    <button pButton label="Guardar" icon="pi pi-check" (click)="saveProducto()" class="p-button-success"></button>
+    <button pButton label="Cancelar" icon="pi pi-times" (click)="productoDialogVisible = false" class="p-button-secondary"></button>
+  </ng-template>
+</p-dialog>
